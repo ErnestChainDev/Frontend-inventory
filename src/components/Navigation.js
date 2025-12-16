@@ -1,73 +1,84 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { FaBook, FaUsers, FaExchangeAlt, FaHome, FaBars, FaTimes } from 'react-icons/fa';
+import {
+  FaShoppingCart,
+  FaUsers, // ← supplier icon
+  FaHome,
+  FaBars,
+  FaTimes,
+  FaBox,          // ← product icon    
+  FaClipboardList, // ← order icon
+} from 'react-icons/fa';
 import './Navigation.css';
 
 const Navigation = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const toggleMenu = () => {
-    setMobileOpen(!mobileOpen);
-  };
-
-  const handleLinkClick = () => {
-    setMobileOpen(false);
-  };
+  const toggleMenu = () => setMobileOpen(!mobileOpen);
+  const handleLinkClick = () => setMobileOpen(false);
 
   return (
     <nav className="navbar">
       <div className="nav-container">
         {/* Brand / Logo */}
         <div className="nav-brand">
-          <FaBook className="nav-icon" />
-          <span className="nav-title">Library Management</span>
+          <FaShoppingCart className="nav-icon" />
+          <span className="nav-title">Inventory Management</span>
         </div>
 
         {/* Navigation Links */}
         <div className={`nav-links ${mobileOpen ? 'mobile-open' : ''}`}>
-          <NavLink 
-            to="/" 
-            className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
-            onClick={handleLinkClick}
+          {/* Dashboard */}
+          <NavLink
+            to="/"
             end
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+            onClick={handleLinkClick}
           >
             <FaHome className="nav-link-icon" />
             <span>Dashboard</span>
           </NavLink>
-          
-          <NavLink 
-            to="/books" 
-            className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
+
+          {/* -------------------------------------------------
+              NEW SECTION – Products, Suppliers, Orders
+          ------------------------------------------------- */}
+
+          {/* Products */}
+          <NavLink
+            to="/products"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             onClick={handleLinkClick}
           >
-            <FaBook className="nav-link-icon" />
-            <span>Books</span>
+            <FaBox className="nav-link-icon" />
+            <span>Products</span>
           </NavLink>
-          
-          <NavLink 
-            to="/members" 
-            className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
+
+          {/* Suppliers */}
+          <NavLink
+            to="/suppliers"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             onClick={handleLinkClick}
           >
             <FaUsers className="nav-link-icon" />
-            <span>Members</span>
+            <span>Suppliers</span>
           </NavLink>
-          
-          <NavLink 
-            to="/loans" 
-            className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
+
+          {/* Orders */}
+          <NavLink
+            to="/orders"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             onClick={handleLinkClick}
           >
-            <FaExchangeAlt className="nav-link-icon" />
-            <span>Loans</span>
+            <FaClipboardList className="nav-link-icon" />
+            <span>Orders</span>
           </NavLink>
         </div>
 
         {/* Hamburger Menu Button (mobile only) */}
-        <button 
+        <button
           className="mobile-menu-btn"
           onClick={toggleMenu}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
         >
           {mobileOpen ? <FaTimes /> : <FaBars />}
         </button>

@@ -1,0 +1,267 @@
+/* ==============================================================
+   ProductList.css – responsive, mobile‑first
+   --------------------------------------------------------------
+   1️⃣  Base layout (mobile first)
+   2️⃣  Tablet (≤768px)
+   3️⃣  Phone (≤600px) → card view
+   4️⃣  Large desktop (≥992px)
+   ============================================================== */
+
+/* --------------------------------------------------------------
+   1️⃣  Base (mobile‑first) styles
+   -------------------------------------------------------------- */
+.product-list-container {
+  padding: 1rem;
+}
+
+/* ----- Header (title + button) ----- */
+.product-header {
+  display: flex;
+  flex-direction: column;         /* stack on mobile */
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e9ecef;
+}
+.product-header h2 {
+  color: #495057;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+/* ----- Search bar ----- */
+.search-bar {
+  background: #fff;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin: 0.75rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.search-input {
+  position: relative;
+}
+.search-input input {
+  width: 100%;
+  padding: 0.7rem 1rem 0.7rem 2.8rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: all .3s ease;
+}
+.search-input input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,.1);
+}
+.search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+/* ----- Loading / error messages ----- */
+.loading,
+.error-message {
+  text-align: center;
+  padding: 2rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+.loading {
+  color: #6c757d;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* --------------------------------------------------------------
+   2️⃣  Table – wrapper + base table styles
+   -------------------------------------------------------------- */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;               /* horizontal scroll on overflow */
+  -webkit-overflow-scrolling: touch;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;               /* smallest width before we switch to cards */
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+.table th,
+.table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 0.94rem;
+  color: #495057;
+}
+.table th {
+  background: linear-gradient(135deg, #053ce2 0%, #1003a4 100%);
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  font-size: .9rem;
+  letter-spacing: .5px;
+}
+.table tr:hover { background-color: #f8f9fa; }
+.table tr:last-child td { border-bottom: none; }
+
+/* ----- Action buttons inside the table ----- */
+.action-buttons {
+  display: flex;
+  gap: .4rem;
+}
+.action-buttons .btn {
+  padding: .4rem .6rem;
+  font-size: .82rem;
+}
+
+/* --------------------------------------------------------------
+   3️⃣  Pagination (desktop)  
+   -------------------------------------------------------------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  margin-top: 1.5rem;
+}
+.page-info {
+  font-weight: 600;
+  color: #495057;
+}
+
+/* --------------------------------------------------------------
+   4️⃣  Tablet (≤768px) – shrink fonts & keep table layout
+   -------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .product-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .product-header h2 { font-size: 1.4rem; }
+
+  .search-bar { padding: 0.65rem; }
+
+  .table { min-width: 100%; font-size: .85rem; }
+}
+
+/* --------------------------------------------------------------
+   5️⃣  Phone (≤600px) – turn rows into cards
+   -------------------------------------------------------------- */
+@media (max-width: 600px) {
+  /* Hide the table header – we’ll use data‑label on each cell */
+  .table thead { display: none; }
+
+  /* Each row becomes a “card” */
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+  .table tr {
+    margin-bottom: 1rem;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .table td {
+    padding: 0.6rem 0.9rem;
+    text-align: right;
+    position: relative;
+    border-bottom: 1px solid #f1f1f1;
+  }
+  .table td:last-child { border-bottom: none; }
+
+  /* Show column name before the value */
+  .table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 600;
+    color: #495057;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  /* Action buttons – stack full‑width */
+  .action-buttons {
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .action-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pagination {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* --------------------------------------------------------------
+   6️⃣  Large desktop (≥992px) – original desktop look
+   -------------------------------------------------------------- */
+@media (min-width: 992px) {
+  .product-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+  }
+  .product-header h2 { font-size: 1.8rem; }
+
+  .search-bar { padding: 1rem; }
+
+  .table { min-width: 800px; }
+}
+
+/* --------------------------------------------------------------
+   7️⃣  Utility button styles (fallback if not defined globally)
+   -------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem .9rem;
+  border: none;
+  border-radius: .45rem;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 500;
+  transition: all .3s ease;
+}
+.btn-primary   { background: linear-gradient(135deg,#053ce2 0%,#1003a4 100%); color:#fff; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow:0 4px 12px rgba(133,6,28,.4); }
+.btn-secondary { background:#6c757d; color:#fff; }
+.btn-secondary:hover { background:#5a6268; transform:translateY(-2px); }
+.btn-edit      { background:#17a2b8; color:#fff; }
+.btn-edit:hover{ background:#138496; }
+.btn-delete    { background:#dc3545; color:#fff; }
+.btn-delete:hover{ background:#c82333; }
+.btn-icon { font-size: .9rem; }
+
